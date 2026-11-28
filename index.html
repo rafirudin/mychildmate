@@ -5600,6 +5600,18 @@
     if (countdownInterval) clearInterval(countdownInterval);
     countdownInterval = setInterval(updatePrayerTickerUI, 1000);
   </script>
+  <button id="installAppBtn" class="hidden fixed bottom-24 lg:bottom-6 right-4 z-50 px-4 py-2.5 rounded-2xl bg-[#0284c7] text-white text-sm font-extrabold shadow-lg">Pasang Aplikasi</button>
+  <script>
+    let deferredInstall = null;
+    const ib = document.getElementById('installAppBtn');
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; ib.classList.remove('hidden'); });
+    ib.addEventListener('click', async () => {
+      if (!deferredInstall) return;
+      deferredInstall.prompt(); await deferredInstall.userChoice;
+      deferredInstall = null; ib.classList.add('hidden');
+    });
+    window.addEventListener('appinstalled', () => ib.classList.add('hidden'));
+  </script>
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
